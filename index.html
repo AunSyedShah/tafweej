@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#064e3b">
+  <title>Al-Haramain Fleet | Airport Transfers &amp; Nusuk Dispatch</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+    :root{--emerald:#064e3b;--green:#086047;--mint:#e8f4ee;--gold:#d97706;--ink:#182720;--muted:#596861;--line:#e2e9e4;--paper:#f5f7f4;--white:#fff;--shadow:0 3px 10px #15372406}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 'DM Sans',system-ui,sans-serif}
+    h1,h2,h3,p{margin:0} h1,h2,h3,.brand-name,.money{font-family:Manrope,system-ui,sans-serif}
+    main h1{font-size:clamp(29px,4vw,47px);font-weight:800;letter-spacing:-.05em;line-height:1.1}
+    main h2,dialog h2{font-size:19px;font-weight:800;letter-spacing:-.035em;line-height:1.35}
+    main h3,dialog h3{font-size:15px;font-weight:800}
+    button,input,select{font:inherit} button{cursor:pointer} button:disabled{cursor:not-allowed}
+    svg{width:18px;height:18px;flex:none;stroke-width:1.75}
+    :focus-visible{outline:2px solid #148464;outline-offset:3px}
+    [hidden]{display:none!important}
+    .wrap{width:min(1280px,calc(100% - 64px));margin-inline:auto}
+    .site-header{position:sticky;z-index:10;top:0;background:#fff;box-shadow:0 2px 12px #18342807}
+    .masthead{border-bottom:1px solid #edf0ed}
+    .masthead .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:75px}
+    .brand,.brand-lockup,.brand-mark,.phase,.tab,.hero-kicker,.icon-heading,.meta,.btn,.pill,.footer-row,.drop,.online{display:flex;align-items:center}
+    .brand{gap:11px}.brand-lockup{align-items:flex-start;flex-direction:column}.brand-name{font-size:17px;font-weight:800;letter-spacing:-.04em}.brand-sub{font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+    .brand-mark{justify-content:center;width:39px;height:39px;border-radius:11px;background:var(--emerald);color:#ffdc91}.brand-mark svg{width:23px;height:23px}
+    .phase{gap:8px;color:#56635c;border:1px solid var(--line);border-radius:100px;padding:6px 11px;font-size:11px;font-weight:700;white-space:nowrap}.phase strong{color:var(--green)} .phase i,.signal{width:7px;height:7px;background:#38a779;border-radius:50%;display:inline-block;flex:none}.phase b{color:#b0bbb4}
+    .navigation{display:flex;align-items:center;gap:18px;min-height:60px}
+    .nav-label{font-size:10px;letter-spacing:.12em;font-weight:800;color:var(--muted);white-space:nowrap}
+    .tabs{display:flex;gap:5px;min-width:0;overflow-x:auto;padding:5px 4px;scrollbar-width:thin}
+    .tab{gap:8px;border:1px solid transparent;padding:9px 13px;background:transparent;border-radius:8px;color:#526258;font-size:13px;font-weight:700;white-space:nowrap}
+    .tab svg{width:16px;height:16px}.tab:hover{background:#f4f8f5;color:var(--emerald)}.tab[aria-selected=true]{background:#e8f3ec;color:var(--emerald);border-color:#d9eae0}
+    main{padding-block:25px 34px;min-height:calc(100vh - 220px)}
+    .hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:196px;padding:28px 38px;border-radius:17px;background:linear-gradient(106deg,#073d30 2%,#0b503d 66%,#07533e);color:#fff;margin-bottom:23px}
+    .hero-copy{position:relative;z-index:1;max-width:650px}.hero-kicker{gap:8px;color:#f6cf86;font-size:10px;letter-spacing:.16em;font-weight:800;margin-bottom:12px;text-transform:uppercase}.hero-kicker svg{width:14px;height:14px}
+    .hero p{color:#d0e4db;margin-top:11px;max-width:475px;font-size:14px}.hero .track-link{display:inline-flex;width:max-content;margin-top:16px;border-color:#ffffff51;background:#ffffff14;color:white}.hero .track-link:hover{background:#ffffff29}
+    .architecture{position:absolute;inset:0 0 0 auto;width:53%;overflow:hidden;pointer-events:none;opacity:.8;background:radial-gradient(ellipse at 72% 85%,#dea94b34,transparent 65%)}
+    .architecture::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,#a0cdbc20 0 1px,transparent 1px 25px),repeating-linear-gradient(-45deg,#a0cdbc20 0 1px,transparent 1px 25px);mask-image:linear-gradient(90deg,transparent,#000 65%)}
+    .arch{position:absolute;bottom:-81px;border:1px solid #e7bd6a78;border-radius:52% 52% 0 0;transform:rotate(0);width:240px;height:311px;right:11%}
+    .arch:nth-child(2){width:208px;height:293px;right:calc(11% + 16px)}.arch:nth-child(3){width:178px;height:272px;right:calc(11% + 31px);background:linear-gradient(#073d3030,#073d30)}
+    .arch-star{position:absolute;right:calc(11% + 96px);top:91px;width:48px;height:48px;border-radius:14px;background:#f3ce8120;color:#f5d290;display:grid;place-items:center;border:1px solid #e7bd6a66;transform:rotate(45deg)}.arch-star svg{width:24px;height:24px;transform:rotate(-45deg)}
+    .dashboard{display:grid;grid-template-columns:minmax(0,1.67fr) minmax(310px,1fr);gap:24px;align-items:start}.dashboard aside{display:grid;gap:20px}
+    .card{border:1px solid var(--line);border-radius:14px;background:var(--white);box-shadow:var(--shadow);min-width:0}
+    .card-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 22px;border-bottom:1px solid #edf0ed}.card-header h2+p{margin-top:3px}
+    .icon-heading{gap:11px}.icon-tile{flex:none;width:37px;height:37px;display:grid;place-items:center;background:var(--mint);color:var(--green);border-radius:9px}.icon-tile.gold{color:#a95807;background:#fff2d9}.icon-tile.slate{color:#485d70;background:#edf2f8}
+    .muted{color:var(--muted)}.small{font-size:12px}.tiny{font-size:11px}.bold{font-weight:700}
+    .form-body,.card-body{padding:20px 22px}.form-section+.form-section{border-top:1px solid #ecf0ed;margin-top:20px;padding-top:17px}
+    main .section-label,dialog .section-label{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:var(--emerald);margin-bottom:12px}.section-label svg{width:15px;height:15px}
+    .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}.span{grid-column:1/-1}
+    .field{display:grid;gap:5px;align-content:start;font-size:12px;font-weight:700}
+    .input-wrap{position:relative;min-width:0}.input-wrap>svg{position:absolute;top:50%;transform:translateY(-50%);left:11px;color:#688276;pointer-events:none;width:15px;height:15px}.input-wrap>svg.chevron{left:auto;right:11px;width:14px}
+    .control{display:block;width:100%;height:42px;padding:0 11px;border-radius:8px;border:1px solid #dfe7e1;background:#fcfdfc;color:var(--ink);min-width:0;font-size:13px;font-weight:500}.control::placeholder{color:#69796f}.input-wrap .control{padding-left:34px}.input-wrap select{appearance:none;padding-right:30px}.control:hover{border-color:#aebfb3}.control:focus{border-color:#27866a}
+    .drop{position:relative;justify-content:center;gap:10px;text-align:left;min-height:64px;border:1px dashed #b8cfc0;background:#f8fbf9;border-radius:9px;padding:10px;color:var(--green);cursor:pointer;overflow-wrap:anywhere}.drop strong,.drop small{display:block}.drop>svg{width:21px;height:21px}.drop.drag,.drop:hover{background:#e8f5ed;border-color:#31896c}.drop:focus-within{outline:2px solid #148464;outline-offset:2px}
+    .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+    .btn{border:1px solid transparent;justify-content:center;gap:8px;background:var(--emerald);color:white;border-radius:8px;padding:10px 13px;font-weight:700;line-height:1.32;text-align:center;transition:background .15s ease}.btn:hover{background:#096449}.btn svg{width:15px;height:15px}.btn.secondary{background:#fff;color:var(--green);border-color:#d6e5da}.btn.secondary:hover{background:#edf7f0}.btn.slim{font-size:11px;padding:7px 9px;white-space:nowrap}.btn.full{width:100%}.btn:disabled{opacity:.52}.submit-row{margin-top:16px}
+    .fare-lines{display:grid;gap:10px;color:var(--muted);font-size:13px}.fare-lines div,.total,.pair{display:flex;align-items:center;justify-content:space-between;gap:10px}.fare-lines strong{color:var(--ink);white-space:nowrap;font-weight:700}.total{padding:12px 13px;background:#edf6f0;border-radius:9px;margin-top:14px;color:#15553f;font-weight:800}.money{font-size:25px;line-height:1.1;letter-spacing:-.055em}.money small{font-size:11px;letter-spacing:.04em}
+    .tracker-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:16px}.tracker-top select{width:auto;max-width:100%;height:33px;font-size:11px;font-weight:700}
+    .pill{display:inline-flex;gap:5px;width:max-content;max-width:100%;border-radius:100px;padding:4px 8px;background:#edf2f5;color:#40576c;font-size:11px;font-weight:800;line-height:1.3}.pill svg{width:13px;height:13px}.pill.amber{background:#fff3dc;color:#8e4b04}.pill.green{background:#e3f4e9;color:#136040}
+    .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0;list-style:none;margin:0 0 14px;text-align:center}
+    .steps li{position:relative;display:grid;align-content:start;justify-items:center;gap:6px;font-size:10px;line-height:1.25;color:#596861;font-weight:700;padding:0 2px}.steps li:not(:last-child)::after{content:"";position:absolute;top:13px;height:1px;background:#dce7df;left:calc(50% + 15px);width:calc(100% - 30px)}.steps li.done::after{background:#8dbea3}
+    .step-num{border:1px solid #dfe8e1;background:#f5f8f5;width:27px;height:27px;border-radius:50%;display:grid;place-items:center}.step-num svg{width:13px;height:13px}.steps li.done .step-num{background:var(--mint);color:var(--green);border-color:#cce6d7}.steps li[aria-current] .step-num{background:var(--emerald);color:white;border-color:var(--emerald)}.steps li[aria-current]{color:var(--emerald)}
+    .subcard,.notice{border-radius:9px;padding:12px;background:#f7faf8;border:1px solid #e4eee7}.notice{display:flex;align-items:flex-start;gap:8px;color:#4a6255;font-size:12px}.notice svg{width:15px;height:15px;margin-top:2px}.subcard dl{display:grid;gap:4px;margin:8px 0 12px;font-size:12px}.subcard dt{color:var(--muted)}.subcard dd{margin:0;font-weight:700;text-align:right;overflow-wrap:anywhere}
+    .actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.attached{display:flex;align-items:center;gap:6px;color:var(--green);font-size:12px;margin-top:10px;overflow-wrap:anywhere}.attached svg{width:14px;height:14px}
+    .footer-row{border-top:1px solid var(--line);min-height:55px;justify-content:space-between;gap:12px;color:var(--muted);font-size:11px}.meta{gap:6px}.meta svg{width:14px;height:14px}
+    .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}.metric{display:grid;justify-items:start;gap:9px;padding:17px}.metric strong{font-family:Manrope,sans-serif;font-size:25px;letter-spacing:-.045em;line-height:1.15}.metric p{font-size:12px;color:var(--muted);font-weight:700}.metric .icon-tile{width:31px;height:31px}.metric .icon-tile svg{width:16px;height:16px}
+    .table-scroll{overflow:auto}.table-scroll:focus-visible{outline-offset:-4px}
+    table{width:100%;border-collapse:collapse;text-align:left;font-size:13px} th{color:#52685a;font-size:11px;letter-spacing:.035em;background:#f6f9f7;white-space:nowrap} td,th{padding:13px 14px;border-bottom:1px solid #edf1ee;vertical-align:middle} th:first-child,td:first-child{padding-left:22px} th:last-child,td:last-child{padding-right:22px} tbody tr:last-child td{border-bottom:0} tbody tr:hover{background:#fbfdfb} td p+p{margin-top:3px} .id{white-space:nowrap;color:var(--green);font-weight:800}.assignment{min-width:225px;display:grid;gap:6px}.assignment .control{height:33px;font-size:11px}.assignment .btn{justify-self:start}
+    .driver-layout{display:grid;grid-template-columns:minmax(0,470px);justify-content:center}.phone{border:1px solid #dce8e0;border-radius:22px;overflow:hidden;box-shadow:0 9px 30px #1537240f;background:#eef4ef}.phone-head{background:var(--emerald);color:white;padding:19px}.phone-head .muted{color:#d2e8dc}.phone-head .control{width:auto;height:32px;font-size:12px;max-width:100%}.phone-head>.pair{margin-bottom:12px;flex-wrap:wrap}.phone-body{padding:15px;display:grid;gap:13px}.phone .card-body{padding:14px}.phone .card-header{padding:12px 14px}.online{gap:7px;color:white;font-size:11px;font-weight:700;cursor:pointer}.online input{width:16px;height:16px;accent-color:#40b88a}.job-details{display:grid;gap:7px;margin:12px 0 14px}.job-details .meta{align-items:flex-start}.job-details svg{margin-top:3px}
+    dialog{border:1px solid var(--line);border-radius:14px;background:white;color:var(--ink);padding:0;width:min(620px,calc(100% - 26px));max-height:calc(100dvh - 30px);margin:auto;box-shadow:0 14px 58px #14291e40} dialog::backdrop{background:#102f26a3}.close{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--emerald);flex:none}.close:hover{background:#eef7f1}
+    .permit-sheet{border:1px solid #a5baaa;border-radius:10px;overflow:hidden;background:#fbfcf7}.permit-heading{padding:17px;background:#104634;color:white}.permit-heading h3{font-size:18px}.permit-heading .small{color:#d9eadf}.permit-body{padding:16px}.permit-body dl{display:grid;gap:8px;margin:14px 0}.permit-body dt{font-size:12px;color:var(--muted)}.permit-body dd{margin:0;text-align:right;font-weight:700;overflow-wrap:anywhere}.permit-disclaimer{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:11px;font-weight:800;color:#895207}
+    #toast{position:fixed;z-index:20;bottom:19px;right:19px;max-width:calc(100% - 38px);padding:12px 16px;border-radius:9px;background:#123f32;color:white;box-shadow:0 5px 24px #123f3240;font-size:13px;font-weight:700}
+    #tracker{scroll-margin-top:155px}
+    .mobile-fare,.mobile-tab-label{display:none}
+    @media(max-width:1020px){
+      .table-scroll{padding:12px;overflow:visible}
+      .booking-table{display:block;min-width:0}
+      .booking-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+      .booking-table tbody{display:grid;gap:12px}
+      .booking-table tr{display:grid;align-content:start;min-width:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+      .booking-table td,.booking-table td:first-child,.booking-table td:last-child{display:block;min-width:0;padding:9px 0;border:0;border-top:1px solid #edf1ee;overflow-wrap:anywhere}
+      .booking-table td:first-child,.booking-table td:nth-child(2){border:0;padding-top:3px}
+      .booking-table td:last-child{padding-bottom:2px}
+      .booking-table td[data-label]::before{content:attr(data-label) / "";display:block;color:var(--muted);font-size:11px;font-weight:700;margin-bottom:4px}
+      .assignment{min-width:0;align-items:center}
+      .assignment .control{height:46px;font-size:16px}
+      .assignment .btn{justify-self:stretch;min-height:44px}
+    }
+    @media(min-width:641px) and (max-width:1020px){.booking-table tbody{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:960px){.wrap{width:calc(100% - 38px)}.dashboard{gap:15px}.card-header,.card-body,.form-body{padding-inline:16px}.metrics{gap:10px}.metric{padding:13px}}
+    @media(max-width:760px){
+      .wrap{width:calc(100% - 24px)}.masthead .wrap{min-height:60px;gap:8px}.navigation{min-height:54px}.nav-label{display:none}
+      .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;overflow:visible;gap:3px}
+      .tab{justify-content:center;min-height:44px;font-size:12px;padding:7px 4px;white-space:normal;text-align:center}
+      .hero{min-height:0;padding:23px 20px;margin-bottom:16px}.architecture{opacity:.4}.architecture .arch-star{display:none}
+      .dashboard{grid-template-columns:1fr}.dashboard aside{gap:14px}
+      .desktop-fare{display:none}.mobile-fare{display:block;padding:12px;margin-top:14px;background:#f7faf8;border:1px solid var(--line);border-radius:9px}
+      .mobile-fare .section-label{margin-bottom:8px}.mobile-fare .fare-lines{gap:5px}.mobile-fare .total{margin-top:10px;padding:9px 11px}
+      .phase{display:grid;grid-template-columns:auto 1fr;gap:1px 5px;border-radius:8px}.phase .coming{grid-column:2}.phase b{display:none}
+      .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metric strong{font-size:clamp(19px,4vw,25px)}
+      main{padding-top:16px}.btn,.btn.slim{min-height:44px;white-space:normal}.btn.slim{font-size:12px}
+      .control,.tracker-top select,.phone-head .control{height:46px;font-size:16px}
+      .tracker-top select,.phone-head .control{max-width:100%}
+      .online{min-height:44px;padding-inline:4px}.online input{width:20px;height:20px}
+      .close{width:44px;height:44px}.card-header .icon-heading{min-width:0}
+      .phone{border-radius:15px}.phone-body{padding:12px}
+      #tracker{scroll-margin-top:122px}
+      dialog{max-height:calc(100dvh - 16px);width:calc(100% - 16px);overscroll-behavior:contain}
+      dialog>.card-header{position:sticky;top:0;z-index:1;background:#fff}
+    }
+    @media(max-width:540px){
+      .tab{flex-direction:column;line-height:1.2;gap:4px;padding:4px 2px}
+      .desktop-tab-label{display:none}.mobile-tab-label{display:inline}
+      .fields{grid-template-columns:1fr;gap:13px}.field{font-size:13px}
+      .agent-bookings>.card-header{display:grid}.agent-bookings>.card-header .btn{width:100%}
+      .subcard .actions,.phone .actions{display:grid;grid-template-columns:minmax(0,1fr)}
+      .footer-row{flex-wrap:wrap;padding-block:10px;min-height:0}
+    }
+    @media(max-width:375px){
+      .brand-name{font-size:14px;white-space:nowrap}.brand-sub{font-size:8px}.brand-mark{width:34px;height:34px}.brand{gap:6px}
+      .phase{font-size:9px;padding-inline:5px}.phase strong,.phase .coming{max-width:100px;white-space:normal}
+      .phone-head>.pair{column-gap:5px}.phone-head{padding:14px}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="masthead">
+      <div class="wrap">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"><i data-lucide="landmark"></i></span>
+          <div class="brand-lockup"><span class="brand-name">Al-Haramain Fleet</span><span class="brand-sub">Nusuk Dispatch</span></div>
+        </div>
+        <div class="phase"><i></i><strong>Phase 1: Web Platform Live</strong><b aria-hidden="true">|</b><span class="coming">Phase 2: Mobile App Coming Soon</span></div>
+      </div>
+    </div>
+    <nav class="wrap navigation" aria-label="Demo roles">
+      <span class="nav-label">DEMO ROLE</span>
+      <div class="tabs" role="tablist" aria-label="Switch demo role">
+        <button class="tab" id="tab-consumer" type="button" role="tab" aria-label="Consumer Booking" aria-controls="screen" aria-selected="true" data-role="consumer"><i data-lucide="ticket"></i><span class="desktop-tab-label">Consumer Booking</span><span class="mobile-tab-label">Booking</span></button>
+        <button class="tab" id="tab-agent" type="button" role="tab" aria-label="B2B Agent Portal" aria-controls="screen" aria-selected="false" tabindex="-1" data-role="agent"><i data-lucide="briefcase-business"></i><span class="desktop-tab-label">B2B Agent Portal</span><span class="mobile-tab-label">Agent</span></button>
+        <button class="tab" id="tab-admin" type="button" role="tab" aria-label="Admin Dispatch" aria-controls="screen" aria-selected="false" tabindex="-1" data-role="admin"><i data-lucide="layout-grid"></i><span class="desktop-tab-label">Admin Dispatch</span><span class="mobile-tab-label">Dispatch</span></button>
+        <button class="tab" id="tab-driver" type="button" role="tab" aria-label="Driver View" aria-controls="screen" aria-selected="false" tabindex="-1" data-role="driver"><i data-lucide="smartphone"></i><span class="desktop-tab-label">Driver View</span><span class="mobile-tab-label">Driver</span></button>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap" id="screen" role="tabpanel" aria-labelledby="tab-consumer" tabindex="0"></main>
+  <footer class="wrap footer-row">
+    <span>© <span id="year"></span> Al-Haramain Fleet</span>
+    <span class="meta"><i data-lucide="info"></i>Workflow demo · Simulated bookings and permits</span>
+    <span class="meta"><i data-lucide="clock-3"></i>Saudi Arabia time (AST)</span>
+  </footer>
+  <dialog id="modal" aria-labelledby="modal-title"></dialog>
+  <input id="permit-file" class="visually-hidden" type="file" accept="application/pdf,image/*" tabindex="-1" aria-label="Select a Tafweej PDF or image">
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <script>
+    const routes = {
+      'jed-makkah': { airport: 'JED', pickup: 'Jeddah Airport (JED)', dropoff: 'Makkah Hotel', base: 250 },
+      'jed-madinah': { airport: 'JED', pickup: 'Jeddah Airport (JED)', dropoff: 'Madinah Hotel', base: 550 },
+      'med-madinah': { airport: 'MED', pickup: 'Madinah Airport (MED)', dropoff: 'Madinah Hotel', base: 150 }
+    };
+    const terminals = {
+      'jed-1': { airport: 'JED', label: 'Jeddah Terminal 1 (New Airport)', shortLabel: 'Jeddah Terminal 1', fee: 50, parking: 'Meet at Arrivals Gate B, pickup lane P2.' },
+      'jed-north': { airport: 'JED', label: 'Jeddah North Terminal', fee: 30, parking: 'Meet outside North Arrivals, parking zone N1.' },
+      'jed-hajj': { airport: 'JED', label: 'Jeddah Hajj Terminal', fee: 75, parking: 'Meet at the group transport bays, parking zone H3.' },
+      'med-main': { airport: 'MED', label: 'Madinah Prince Mohammad Airport', shortLabel: 'Madinah Main Terminal', fee: 35, parking: 'Meet outside International Arrivals, parking zone M2.' }
+    };
+    const vehicles = {
+      sedan: { label: 'Sedan (Camry)', extra: 0 },
+      yukon: { label: 'GMC Yukon XL', extra: 150 },
+      van: { label: 'HiAce Van', extra: 100 },
+      bus: { label: 'Coaster Bus', extra: 300 }
+    };
+    const drivers = {
+      tariq: { name: 'Tariq Mahmood', id: 'DEMO-IQ-4821', mobile: '+966 50 000 4821', model: 'GMC Yukon XL', plate: 'KSA 4821', vehicle: 'yukon' },
+      bilal: { name: 'Bilal Ahmed', id: 'DEMO-IQ-3914', mobile: '+966 50 000 3914', model: 'Toyota Camry', plate: 'KSA 3914', vehicle: 'sedan' },
+      usman: { name: 'Usman Ghani', id: 'DEMO-IQ-6752', mobile: '+966 50 000 6752', model: 'Toyota HiAce', plate: 'KSA 6752', vehicle: 'van' },
+      omar: { name: 'Omar Farooq', id: 'DEMO-IQ-2630', mobile: '+966 50 000 2630', model: 'Toyota Coaster', plate: 'KSA 2630', vehicle: 'bus' }
+    };
+    const agent = { name: 'Al-Quds Travels', credit: 12500 };
+    const storageKey = 'al-haramain-dispatch-v1';
+    const zone = 'Asia/Riyadh';
+    const dateKey = new Intl.DateTimeFormat('sv-SE', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit' });
+    const dateLabel = new Intl.DateTimeFormat('en-GB', { timeZone: zone, day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+    const currency = new Intl.NumberFormat('en-SA');
+    const panel = document.getElementById('screen');
+    const modal = document.getElementById('modal');
+    const permitInput = document.getElementById('permit-file');
+    const uploadUrls = new Map();
+    const ui = { role: 'consumer', consumerBooking: null, driver: 'tariq', permitBooking: null, toastTimer: null };
+    const state = loadState();
+
+    function today() {
+      return dateKey.format(new Date());
+    }
+
+    function sampleBookings() {
+      const day = today();
+      return [
+        { id: 'HF-1043', source: 'consumer', name: 'Aisha Rahman', mobile: '+966 50 000 1043', flight: 'SV-701', arrival: day + 'T17:30', route: 'jed-makkah', terminal: 'jed-1', vehicle: 'sedan', ticket: 'SV-701-ticket.pdf', driver: null, permit: null, started: false },
+        { id: 'HF-1042', source: 'agent', name: 'Al-Noor Pilgrim Group', mobile: '+966 50 000 1042', flight: 'PK-759', arrival: day + 'T14:00', route: 'jed-makkah', terminal: 'jed-hajj', vehicle: 'yukon', ticket: 'PK-759-group-ticket.pdf', driver: 'tariq', permit: null, started: false },
+        { id: 'HF-1041', source: 'agent', name: 'Safa Umrah Group', mobile: '+966 50 000 1041', flight: 'SV-811', arrival: day + 'T20:15', route: 'jed-madinah', terminal: 'jed-north', vehicle: 'yukon', ticket: 'SV-811-group-ticket.pdf', driver: 'tariq', permit: { name: 'Safa-group-tafweej.pdf', date: day }, started: false }
+      ];
+    }
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey));
+        if (saved?.bookings?.length && saved.online && Number.isInteger(saved.nextId)) return saved;
+      } catch (error) {
+        // The demo also runs in browsers that restrict local storage.
+      }
+      return {
+        bookings: sampleBookings(), nextId: 1044, seedDay: today(),
+        online: Object.fromEntries(Object.keys(drivers).map(id => [id, true]))
+      };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(state));
+      } catch (error) {
+        // Keep the active session usable when browser storage is unavailable.
+      }
+    }
+
+    function escapeText(value) {
+      return String(value ?? '').replace(/[&<>"']/g, character => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[character]);
+    }
+
+    function icon(name, extra = '') {
+      return '<i data-lucide="' + name + '" ' + extra + ' aria-hidden="true"></i>';
+    }
+
+    function refreshIcons() {
+      window.lucide?.createIcons();
+    }
+
+    function formatSAR(amount) {
+      return currency.format(amount) + ' SAR';
+    }
+
+    function asDate(arrival) {
+      return new Date(arrival + ':00+03:00');
+    }
+
+    function routeName(key) {
+      const route = routes[key];
+      return route.pickup + ' → ' + route.dropoff;
+    }
+
+    function getBooking(id) {
+      return state.bookings.find(booking => booking.id === id);
+    }
+
+    function badge(text, theme = '', symbol = '') {
+      return `<span class="pill ${theme}">${symbol ? icon(symbol) : ''}${escapeText(text)}</span>`;
+    }
+
+    function status(booking) {
+      if (booking.started) return badge('Pickup in Progress', 'green', 'navigation');
+      if (booking.permit) return badge('Nusuk Cleared', 'green', 'shield-check');
+      if (booking.driver) return badge('Awaiting Tafweej', 'amber', 'file-clock');
+      return badge('Pending Dispatch', '', 'clock-3');
+    }
+
+    function fare(route, vehicle, terminal) {
+      const base = routes[route].base;
+      const extra = vehicles[vehicle].extra;
+      const parking = terminals[terminal].fee;
+      return { base, extra, parking, total: base + extra + parking };
+    }
+
+    function option(value, text, selected = false, disabled = false) {
+      return `<option value="${escapeText(value)}"${selected ? ' selected' : ''}${disabled ? ' disabled' : ''}>${escapeText(text)}</option>`;
+    }
+
+    function headerCard(title, subtitle, symbol, right = '') {
+      return `
+        <header class="card-header">
+          <div class="icon-heading"><span class="icon-tile">${icon(symbol)}</span>
+            <div><h2>${title}</h2>${subtitle ? `<p class="muted small">${subtitle}</p>` : ''}</div>
+          </div>${right}
+        </header>`;
+    }
+
+    function hero(kicker, title, description, symbol, action = '') {
+      return `
+        <section class="hero">
+          <div class="architecture" aria-hidden="true"><span class="arch"></span><span class="arch"></span><span class="arch"></span><span class="arch-star">${icon('sparkles')}</span></div>
+          <div class="hero-copy">
+            <div class="hero-kicker">${icon(symbol)}${kicker}</div>
+            <h1>${title}</h1>
+            <p>${description}</p>
+            ${action}
+          </div>
+        </section>`;
+    }
+
+    function field(label, symbol, input, classes = '') {
+      return `<label class="field ${classes}"><span>${label}</span><span class="input-wrap">${icon(symbol)}${input}</span></label>`;
+    }
+
+    function showTerminalOptions(routeKey) {
+      return Object.entries(terminals)
+        .filter(([, terminal]) => terminal.airport === routes[routeKey].airport)
+        .map(([id, terminal]) => option(id, terminal.shortLabel || terminal.label)).join('');
+    }
+
+    function bookingForm(source) {
+      const isAgent = source === 'agent';
+      return `
+        <form class="form-body" data-booking-form data-source="${source}">
+          <div class="form-section">
+            <h3 class="section-label">${icon('route')}Journey details</h3>
+            <div class="fields">
+              ${field('Transfer route', 'map-pin', `<select class="control" name="route">${Object.entries(routes).map(([key, route]) => option(key, route.pickup.split(' Airport')[0] + ' → ' + route.dropoff)).join('')}</select>${icon('chevron-down', 'class="chevron"')}`, 'span')}
+              ${field('Vehicle class', 'car-front', `<select class="control" name="vehicle">${Object.entries(vehicles).map(([key, value]) => option(key, value.label + ' (+' + formatSAR(value.extra) + ')')).join('')}</select>${icon('chevron-down', 'class="chevron"')}`, 'vehicle-field')}
+              ${field('Airport terminal', 'building-2', `<select class="control" name="terminal">${showTerminalOptions('jed-makkah')}</select>${icon('chevron-down', 'class="chevron"')}`, 'terminal-field')}
+            </div>
+          </div>
+          <section class="mobile-fare" aria-label="Live fare breakdown">
+            <h3 class="section-label">${icon('receipt-text')}Fare breakdown</h3>
+            <div data-mobile-fare aria-live="polite">${fareContents(fare('jed-makkah', 'sedan', 'jed-1'))}</div>
+          </section>
+          <div class="form-section">
+            <h3 class="section-label">${icon('plane')}Flight &amp; ${isAgent ? 'group' : 'passenger'} details</h3>
+            <div class="fields">
+              ${field('Flight number', 'plane', '<input class="control" name="flight" required maxlength="18" placeholder="e.g. SV-701" autocomplete="off">')}
+              ${field('Arrival date &amp; time (AST)', 'calendar-days', '<input class="control" name="arrival" type="datetime-local" min="2000-01-01T00:00" max="2099-12-31T23:59" required>', 'date-field')}
+              ${field(isAgent ? 'Pilgrim / group name' : 'Passenger name', 'user-round', '<input class="control" name="passenger" required maxlength="80" placeholder="' + (isAgent ? 'Enter pilgrim or group name' : 'As shown on passport') + '">')}
+              ${field('WhatsApp number', 'phone', '<input class="control" name="mobile" type="tel" required maxlength="24" placeholder="+966 5X XXX XXXX" autocomplete="tel">')}
+              <label class="drop span" data-drop>
+                <input class="visually-hidden" name="ticket" type="file" accept="application/pdf,image/*" aria-label="Upload flight ticket, PDF or image">
+                ${icon('upload-cloud')}
+                <span><strong data-ticket-label>Click to upload or drag a flight ticket</strong><small class="muted">PDF or image · Optional for this demo</small></span>
+              </label>
+            </div>
+          </div>
+          <div class="submit-row">
+            ${isAgent ? '<p data-form-total class="desktop-fare muted small mb-2 bold" aria-live="polite">Estimated fare · 300 SAR</p>' : ''}
+            <button class="btn full" type="submit">Submit Booking &amp; Flight Details ${icon('arrow-right')}</button>
+          </div>
+        </form>`;
+    }
+
+    function fareCard() {
+      return `
+        <section class="card desktop-fare" aria-label="Live fare breakdown">
+          ${headerCard('Fare breakdown', 'Updates as you build your trip', 'receipt-text')}
+          <div class="card-body" data-fare aria-live="polite">
+            ${fareContents(fare('jed-makkah', 'sedan', 'jed-1'))}
+          </div>
+        </section>`;
+    }
+
+    function fareContents(price) {
+      return `
+        <div class="fare-lines">
+          <div><span>Base transfer fare</span><strong>${formatSAR(price.base)}</strong></div>
+          <div><span>Vehicle upgrade</span><strong>+${formatSAR(price.extra)}</strong></div>
+          <div><span>Terminal parking fee</span><strong>+${formatSAR(price.parking)}</strong></div>
+        </div>
+        <div class="total"><span>Total fare</span><span class="money">${currency.format(price.total)} <small>SAR</small></span></div>`;
+    }
+
+    function copyButton(booking, short = false) {
+      return `<button type="button" class="btn secondary ${short ? 'slim' : ''}" data-action="copy" data-id="${booking.id}">${icon('copy')}${short ? 'Copy Driver Info' : 'Copy Details for Visa Company'}</button>`;
+    }
+
+    function uploadButton(booking, short = false) {
+      return `<button type="button" class="btn ${short ? 'slim' : ''}" data-action="attach" data-id="${booking.id}">${icon('upload-cloud')}${short ? 'Upload Tafweej' : 'Upload Tafweej Permit (PDF/Image)'}</button>`;
+    }
+
+    function tracker(booking, choices) {
+      const driver = drivers[booking.driver];
+      const current = booking.permit ? 4 : driver ? 3 : 1;
+      const labels = ['Flight Submitted', 'Driver Assigned', 'Awaiting Tafweej', 'Nusuk Cleared'];
+      const steps = labels.map((label, index) => {
+        const position = index + 1;
+        return `<li ${position < current ? 'class="done"' : ''} ${position === current ? 'aria-current="step"' : ''}><span class="step-num">${position < current ? icon('check') : position}</span><span>${label}</span></li>`;
+      }).join('');
+
+      return `
+        <section class="card" id="tracker">
+          ${headerCard('Live Tafweej tracker', 'From flight submission to pickup', 'shield-check')}
+          <div class="card-body">
+            <div class="tracker-top">
+              <label><span class="visually-hidden">Consumer booking to track</span><select class="control" id="track-booking">${choices.map(item => option(item.id, item.id + ' · ' + item.flight, item.id === booking.id)).join('')}</select></label>
+              ${status(booking)}
+            </div>
+            <ol class="steps" aria-label="Booking progress">${steps}</ol>
+            ${driver ? `
+              <div class="subcard">
+                <h3>Driver details</h3>
+                <dl>
+                  <div class="pair"><dt>Name</dt><dd>${driver.name}</dd></div>
+                  <div class="pair"><dt>Iqama / ID</dt><dd>${driver.id}</dd></div>
+                  <div class="pair"><dt>Vehicle &amp; plate</dt><dd>${driver.model} · ${driver.plate}</dd></div>
+                  <div class="pair"><dt>Mobile</dt><dd>${driver.mobile}</dd></div>
+                </dl>
+                <div class="actions">${copyButton(booking)}${booking.permit ? '' : uploadButton(booking)}</div>
+                ${booking.permit ? `<p class="attached">${icon('circle-check')}${escapeText(booking.permit.name)} · ${booking.started ? 'Pickup started' : 'Ready for pickup'}</p>` : '<p class="muted tiny mt-2">Send the driver details to your visa company, then return here with the issued Tafweej.</p>'}
+              </div>` : `<p class="notice">${icon('info')}Dispatch will assign a driver for your arrival. Their details will appear here for your visa company.</p>`}
+          </div>
+        </section>`;
+    }
+
+    function consumerView() {
+      const choices = state.bookings.filter(booking => booking.source === 'consumer');
+      const booking = choices.find(item => item.id === ui.consumerBooking) || choices[0];
+      return `
+        ${hero('Umrah &amp; Hajj transfers', 'Book your airport transfer', 'Schedule a pickup from Jeddah or Madinah and follow your Tafweej clearance in one place.', 'plane', `<a class="btn track-link" href="#tracker" data-action="track">${icon('shield-check')}Track booking</a>`)}
+        <div class="dashboard">
+          <section class="card booking-card">
+            ${headerCard('Transfer booking', 'Enter your journey and flight details', 'ticket')}
+            ${bookingForm('consumer')}
+          </section>
+          <aside aria-label="Fare and booking tracker">
+            ${fareCard()}
+            ${tracker(booking, choices)}
+          </aside>
+        </div>`;
+    }
+
+    function metric(label, number, symbol, theme = '') {
+      return `<article class="card metric"><span class="icon-tile ${theme}">${icon(symbol)}</span><strong>${number}</strong><p>${label}</p></article>`;
+    }
+
+    function terminalDetails(booking) {
+      const terminal = terminals[booking.terminal];
+      return `
+        <p class="bold">${escapeText(booking.flight)} <span class="muted tiny">· ${dateLabel.format(asDate(booking.arrival))} AST</span></p>
+        <p class="small muted">${terminal.label}</p>
+        <p>${badge('+' + formatSAR(terminal.fee) + ' parking', 'amber')}</p>`;
+    }
+
+    function agentView() {
+      const bookings = state.bookings.filter(booking => booking.source === 'agent');
+      const creditsUsed = bookings.filter(booking => booking.creditMonth === today().slice(0, 7))
+        .reduce((used, booking) => used + fare(booking.route, booking.vehicle, booking.terminal).total, 0);
+      return `
+        ${hero('Partner agent portal', 'Travel agent dashboard', 'Manage group arrivals, share driver details with visa companies, and submit Tafweej permits.', 'briefcase-business')}
+        <section class="metrics" aria-label="Travel agent summary">
+          ${metric('Logged in as · Partner Agent', agent.name, 'briefcase-business')}
+          ${metric('Active Bookings', bookings.length, 'tickets')}
+          ${metric('Pending Tafweej Uploads', bookings.filter(item => item.driver && !item.permit).length, 'file-clock', 'gold')}
+          ${metric('Monthly Credit Balance', formatSAR(agent.credit - creditsUsed), 'wallet', 'slate')}
+        </section>
+        <section class="card agent-bookings">
+          ${headerCard('Agent bookings', 'Group and pilgrim transfers booked by Al-Quds Travels', 'tickets', `<button type="button" class="btn" data-action="new-agent">${icon('plus')}Quick Add Booking</button>`)}
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Agent booking table">
+            <table class="booking-table" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Booking ID</th><th scope="col" role="columnheader">Pilgrim / group</th><th scope="col" role="columnheader">Flight &amp; terminal</th><th scope="col" role="columnheader">Assigned driver</th><th scope="col" role="columnheader">Tafweej actions</th></tr></thead>
+              <tbody role="rowgroup">
+                ${bookings.map(booking => `
+                  <tr role="row">
+                    <td class="id" role="cell">${booking.id}</td>
+                    <td role="cell"><p class="bold">${escapeText(booking.name)}</p><p class="muted tiny">${routeName(booking.route)}</p></td>
+                    <td role="cell" data-label="Flight &amp; terminal">${terminalDetails(booking)}</td>
+                    <td role="cell" data-label="Assigned driver">${booking.driver ? `<p class="bold">${drivers[booking.driver].name}</p>` : ''}<p>${status(booking)}</p></td>
+                    <td role="cell" data-label="Tafweej actions">${booking.driver ? `
+                      <div class="actions">${copyButton(booking, true)}${booking.permit ? `<button type="button" class="btn secondary slim" data-action="permit" data-id="${booking.id}">${icon('file-check-2')}View Permit</button>` : uploadButton(booking, true)}</div>
+                    ` : '<span class="muted small">Waiting for dispatch</span>'}</td>
+                  </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>`;
+    }
+
+    function driverAvailability(id, arrival) {
+      if (!state.online[id]) return 'Offline';
+      const start = asDate(arrival).getTime();
+      const busyUntil = asDate(state.seedDay + 'T18:00');
+      const busyFrom = asDate(state.seedDay + 'T00:00');
+      if (id === 'usman' && start >= busyFrom && start < busyUntil) return 'Busy until 18:00';
+      const tripTime = 120 * 60 * 1000;
+      const overlapping = state.bookings
+        .filter(booking => booking.driver === id && Math.abs(start - asDate(booking.arrival).getTime()) < tripTime)
+        .sort((first, second) => first.arrival.localeCompare(second.arrival));
+      if (!overlapping.length) return 'Available';
+      const end = new Date(asDate(overlapping.at(-1).arrival).getTime() + tripTime);
+      return 'Busy until ' + dateLabel.format(end);
+    }
+
+    function nowInSaudi() {
+      const time = new Intl.DateTimeFormat('en-GB', { timeZone: zone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+      return today() + 'T' + time.format(new Date());
+    }
+
+    function assignment(booking) {
+      if (booking.driver) {
+        const driver = drivers[booking.driver];
+        return `<p class="bold">${driver.name}</p><p class="tiny muted">${driver.model} · ${driver.plate}</p>`;
+      }
+      const choices = Object.entries(drivers)
+        .sort(([, a], [, b]) => Number(b.vehicle === booking.vehicle) - Number(a.vehicle === booking.vehicle))
+        .map(([id, driver]) => {
+          const availability = driverAvailability(id, booking.arrival);
+          return option(id, driver.name + ' · ' + driver.model + ' [' + availability + ']', false, availability !== 'Available');
+        }).join('');
+      return `
+        <form class="assignment" data-assignment="${booking.id}">
+          <label><span class="visually-hidden">Assign a free driver for ${booking.id}</span>
+            <select name="driver" class="control" required>${option('', 'Assign Free Driver', true, true)}${choices}</select>
+          </label>
+          <button type="submit" class="btn slim" disabled>${icon('user-round-check')}Assign</button>
+        </form>`;
+    }
+
+    function adminView() {
+      const bookings = state.bookings;
+      const currentTime = nowInSaudi();
+      return `
+        ${hero('Operations console', 'Airport dispatch', 'Match drivers to flight arrivals and monitor Tafweej clearance across consumer and agent bookings.', 'layout-grid')}
+        <section class="metrics" aria-label="Dispatch metrics">
+          ${metric('Incoming Unassigned Flights', bookings.filter(item => !item.driver).length, 'plane-landing')}
+          ${metric('Awaiting Tafweej from Agents/Guests', bookings.filter(item => item.driver && !item.permit).length, 'file-clock', 'gold')}
+          ${metric('Nusuk Cleared Today', bookings.filter(item => item.permit?.date === today()).length, 'shield-check')}
+          ${metric('Available Drivers Online', Object.keys(drivers).filter(id => driverAvailability(id, currentTime) === 'Available').length, 'users-round', 'slate')}
+        </section>
+        <section class="card">
+          ${headerCard('Master dispatch table', 'Driver availability is checked for each scheduled arrival', 'list-checks')}
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Master dispatch table">
+            <table class="booking-table" role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Booking ID</th><th scope="col" role="columnheader">Passenger / channel</th><th scope="col" role="columnheader">Flight &amp; terminal</th><th scope="col" role="columnheader">Vehicle / total fare</th><th scope="col" role="columnheader">Status</th><th scope="col" role="columnheader">Driver dispatch</th></tr></thead>
+              <tbody role="rowgroup">
+                ${bookings.map(booking => `
+                  <tr role="row">
+                    <td class="id" role="cell">${booking.id}</td>
+                    <td role="cell"><p class="bold">${escapeText(booking.name)}</p><p class="muted tiny">${booking.source === 'consumer' ? 'Direct consumer' : agent.name}</p></td>
+                    <td role="cell" data-label="Flight &amp; terminal">${terminalDetails(booking)}<p class="muted tiny">${escapeText(booking.ticket || 'Ticket pending')}</p></td>
+                    <td role="cell" data-label="Vehicle / total fare"><p class="bold">${vehicles[booking.vehicle].label}</p><p class="muted tiny">${formatSAR(fare(booking.route, booking.vehicle, booking.terminal).total)}</p></td>
+                    <td role="cell" data-label="Status">${status(booking)}</td><td role="cell" data-label="Driver dispatch">${assignment(booking)}</td>
+                  </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>`;
+    }
+
+    function pickupCard(booking) {
+      const terminal = terminals[booking.terminal];
+      return `
+        <article class="card">
+          <header class="card-header">
+            <div><h3>${escapeText(booking.name)}</h3><p class="muted tiny">${booking.id} · ${escapeText(booking.flight)}</p></div>
+            <span class="icon-tile">${icon('plane-landing')}</span>
+          </header>
+          <div class="card-body">
+            ${booking.permit ? badge('Nusuk & Tafweej Authorized', 'green', 'shield-check') : badge('Waiting for Guest/Agent Tafweej Permit', 'amber', 'file-clock')}
+            <div class="job-details small">
+              <p class="meta">${icon('clock-3')}<span>${dateLabel.format(asDate(booking.arrival))} AST</span></p>
+              <p class="meta">${icon('map-pin')}<span><strong>${terminal.label}</strong><br><span class="muted">${terminal.parking}</span></span></p>
+              <p class="meta">${icon('route')}<span>${routeName(booking.route)}</span></p>
+            </div>
+            ${booking.permit ? `
+              <div class="actions">
+                <button type="button" class="btn secondary slim" data-action="permit" data-id="${booking.id}">${icon('file-check-2')}View Official Tafweej Permit</button>
+                ${booking.started ? badge('Pickup in Progress', 'green', 'navigation') : `<button type="button" class="btn slim" data-action="start" data-id="${booking.id}">${icon('navigation')}Start Airport Pickup</button>`}
+              </div>` : ''}
+          </div>
+        </article>`;
+    }
+
+    function driverView() {
+      const driver = drivers[ui.driver];
+      const online = state.online[ui.driver];
+      const jobs = state.bookings.filter(booking => booking.driver === ui.driver)
+        .sort((first, second) => first.arrival.localeCompare(second.arrival));
+      return `
+        ${hero('Driver mobile web', 'Driver pickups', 'Check your assigned flights, terminal instructions, and authorization before starting a pickup.', 'smartphone')}
+        <div class="driver-layout">
+          <section class="phone" aria-label="Driver mobile workspace">
+            <header class="phone-head">
+              <div class="pair">
+                <label class="meta"><span class="small bold">Driver</span><select class="control" id="driver-profile">${Object.entries(drivers).map(([id, item]) => option(id, item.name, id === ui.driver)).join('')}</select></label>
+                <label class="online"><input type="checkbox" id="driver-online" ${online ? 'checked' : ''}> <span>${online ? 'Online / Free' : 'Offline'}</span></label>
+              </div>
+              <h2>${driver.name}</h2><p class="muted small mt-1">${driver.model} · Plate: ${driver.plate}</p>
+            </header>
+            <div class="phone-body">
+              <h3>Assigned pickups <span class="muted small">(${jobs.length})</span></h3>
+              ${jobs.length ? jobs.map(pickupCard).join('') : `<p class="notice">${icon('info')}Assigned pickups will appear here after dispatch.</p>`}
+            </div>
+          </section>
+        </div>`;
+    }
+
+    function render() {
+      const views = { consumer: consumerView, agent: agentView, admin: adminView, driver: driverView };
+      panel.innerHTML = views[ui.role]();
+      panel.setAttribute('aria-labelledby', 'tab-' + ui.role);
+      document.querySelectorAll('[data-role]').forEach(button => {
+        const active = button.dataset.role === ui.role;
+        button.setAttribute('aria-selected', active);
+        button.tabIndex = active ? 0 : -1;
+      });
+      refreshIcons();
+    }
+
+    function refreshTracker() {
+      if (ui.role !== 'consumer') {
+        render();
+        return;
+      }
+      const choices = state.bookings.filter(booking => booking.source === 'consumer');
+      const booking = getBooking(ui.consumerBooking) || choices[0];
+      document.getElementById('tracker').outerHTML = tracker(booking, choices);
+      refreshIcons();
+    }
+
+    function showModal(title, content) {
+      modal.innerHTML = `
+        <header class="card-header"><h2 id="modal-title">${title}</h2><button type="button" class="close" aria-label="Close dialog" data-action="close">${icon('x')}</button></header>
+        ${content}`;
+      modal.showModal();
+      refreshIcons();
+    }
+
+    function showPermit(booking) {
+      const driver = drivers[booking.driver];
+      const documentUrl = uploadUrls.get(booking.id);
+      showModal('Tafweej permit preview', `
+        <div class="card-body">
+          <article class="permit-sheet">
+            <header class="permit-heading">
+              <div class="pair"><h3>Nusuk Airport Transfer</h3><strong lang="ar" dir="rtl">نسك</strong></div>
+              <div class="pair small"><span>Tafweej Transport Authorization</span><span lang="ar" dir="rtl">تصريح التفويج والنقل</span></div>
+            </header>
+            <div class="permit-body">
+              ${badge('Nusuk & Tafweej Authorized', 'green', 'shield-check')}
+              <dl>
+                <div class="pair"><dt>Permit reference <span lang="ar">· رقم التصريح</span></dt><dd>DEMO-TF-${booking.id.slice(3)}</dd></div>
+                <div class="pair"><dt>Pilgrim / group <span lang="ar">· المعتمر / المجموعة</span></dt><dd>${escapeText(booking.name)}</dd></div>
+                <div class="pair"><dt>Driver <span lang="ar">· السائق</span></dt><dd>${driver.name}</dd></div>
+                <div class="pair"><dt>Iqama / ID <span lang="ar">· رقم الإقامة</span></dt><dd>${driver.id}</dd></div>
+                <div class="pair"><dt>Vehicle plate <span lang="ar">· رقم اللوحة</span></dt><dd>${driver.plate}</dd></div>
+                <div class="pair"><dt>Flight / arrival <span lang="ar">· الرحلة / الوصول</span></dt><dd>${escapeText(booking.flight)} · ${dateLabel.format(asDate(booking.arrival))} AST</dd></div>
+                <div class="pair"><dt>Terminal <span lang="ar">· مبنى الركاب</span></dt><dd>${terminals[booking.terminal].label}</dd></div>
+              </dl>
+              <p class="attached">${icon('paperclip')}${escapeText(booking.permit.name)}</p>
+              ${documentUrl ? `<div class="actions mt-2"><a class="btn secondary slim" href="${documentUrl}" target="_blank" rel="noopener noreferrer">${icon('external-link')}Open uploaded document</a></div>` : ''}
+              <p class="permit-disclaimer">SPECIMEN · FOR DEMONSTRATION ONLY <span lang="ar" dir="rtl">· نموذج تجريبي فقط</span></p>
+            </div>
+          </article>
+        </div>`);
+    }
+
+    function notify(text) {
+      const toast = document.getElementById('toast');
+      clearTimeout(ui.toastTimer);
+      toast.hidden = false;
+      toast.textContent = text;
+      ui.toastTimer = setTimeout(() => { toast.hidden = true; }, 4200);
+    }
+
+    function allowedFile(file) {
+      if (file.type === 'image/svg+xml' || /\.svgz?$/i.test(file.name)) return false;
+      return file.type === 'application/pdf' || file.type.startsWith('image/')
+        || (!file.type && /\.(pdf|png|jpe?g|webp|gif|heic|heif|bmp|tiff?)$/i.test(file.name));
+    }
+
+    function setTicket(input, file) {
+      input.setCustomValidity('');
+      if (file && !allowedFile(file)) {
+        input.value = '';
+        file = null;
+        notify('Choose a PDF or an image such as PNG or JPG.');
+      }
+      input.closest('[data-drop]').querySelector('[data-ticket-label]').textContent =
+        file ? file.name : 'Click to upload or drag a flight ticket';
+    }
+
+    function updateFare(form) {
+      const inputs = form.elements;
+      const price = fare(inputs.route.value, inputs.vehicle.value, inputs.terminal.value);
+      const contents = fareContents(price);
+      form.querySelector('[data-mobile-fare]').innerHTML = contents;
+      const breakdown = document.querySelector('[data-fare]');
+      if (form.dataset.source === 'consumer') {
+        breakdown.innerHTML = contents;
+      } else {
+        form.querySelector('[data-form-total]').textContent = 'Estimated fare · ' + formatSAR(price.total);
+      }
+    }
+
+    function openTracker() {
+      document.getElementById('track-booking').focus({ preventScroll: true });
+      document.getElementById('tracker').scrollIntoView({ block: 'start' });
+    }
+
+    function saveBooking(form) {
+      const input = form.elements;
+      const passenger = input.passenger.value.trim();
+      const flight = input.flight.value.trim();
+      const mobile = input.mobile.value.trim();
+
+      if (!passenger || !flight || !mobile) {
+        notify('Enter a passenger or group name, flight number, and WhatsApp number.');
+        (!passenger ? input.passenger : !flight ? input.flight : input.mobile).focus();
+        return;
+      }
+
+      const source = form.dataset.source;
+      const booking = {
+        id: 'HF-' + state.nextId++, source, name: passenger, mobile, flight: flight.toUpperCase(),
+        arrival: input.arrival.value, route: input.route.value, terminal: input.terminal.value,
+        vehicle: input.vehicle.value, ticket: input.ticket.files[0]?.name || '',
+        driver: null, permit: null, started: false, creditMonth: today().slice(0, 7)
+      };
+      state.bookings.unshift(booking);
+      saveState();
+
+      if (source === 'consumer') {
+        ui.consumerBooking = booking.id;
+        render();
+        openTracker();
+      } else {
+        modal.close();
+        render();
+        document.querySelector('[data-action="new-agent"]').focus();
+      }
+      notify(booking.id + ' submitted to dispatch.');
+    }
+
+    function assignDriver(form) {
+      const booking = getBooking(form.dataset.assignment);
+      const id = form.elements.driver.value;
+      if (!booking || booking.driver || !drivers[id]) return;
+      if (driverAvailability(id, booking.arrival) !== 'Available') {
+        notify('This driver is no longer free for the arrival.');
+        render();
+        return;
+      }
+      booking.driver = id;
+      saveState();
+      render();
+      notify(drivers[id].name + ' assigned to ' + booking.id + '.');
+    }
+
+    async function copyDriver(booking) {
+      const driver = drivers[booking.driver];
+      const details = [
+        'Driver details for ' + booking.id,
+        'Driver Name: ' + driver.name,
+        'Iqama No: ' + driver.id,
+        'Car Model: ' + driver.model,
+        'Plate No: ' + driver.plate,
+        'Mobile: ' + driver.mobile
+      ].join('\n');
+      try {
+        await navigator.clipboard.writeText(details);
+        notify('Driver details copied for your visa company.');
+      } catch (error) {
+        showModal('Copy driver details', '<div class="card-body"><textarea class="control w-full min-h-[160px]" aria-label="Driver details" readonly></textarea></div>');
+        const manual = modal.querySelector('textarea');
+        manual.value = details;
+        manual.focus();
+        manual.select();
+        try {
+          if (document.execCommand('copy')) {
+            modal.close();
+            notify('Driver details copied for your visa company.');
+          }
+        } catch (copyError) {
+          notify('Use your browser’s copy command on the selected details.');
+        }
+      }
+    }
+
+    function switchRole(role, focus = false) {
+      if (role !== ui.role) {
+        ui.role = role;
+        render();
+        window.scrollTo(0, 0);
+      }
+      if (focus) document.getElementById('tab-' + role).focus();
+    }
+
+    document.addEventListener('click', event => {
+      const tab = event.target.closest('[data-role]');
+      if (tab) switchRole(tab.dataset.role);
+
+      const button = event.target.closest('[data-action]');
+      if (!button) return;
+      const booking = getBooking(button.dataset.id);
+      switch (button.dataset.action) {
+        case 'track':
+          event.preventDefault();
+          openTracker();
+          break;
+        case 'new-agent':
+          showModal('Quick add group booking', bookingForm('agent'));
+          break;
+        case 'close':
+          modal.close();
+          break;
+        case 'copy':
+          if (booking?.driver) copyDriver(booking);
+          break;
+        case 'attach':
+          if (!booking?.driver || booking.permit) return;
+          ui.permitBooking = booking.id;
+          permitInput.value = '';
+          permitInput.click();
+          break;
+        case 'permit':
+          if (booking?.permit) showPermit(booking);
+          break;
+        case 'start':
+          if (!booking?.permit || booking.driver !== ui.driver || booking.started) return;
+          booking.started = true;
+          saveState();
+          render();
+          notify('Airport pickup started for ' + booking.id + '.');
+          break;
+      }
+    });
+
+    document.querySelector('[role=tablist]').addEventListener('keydown', event => {
+      const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
+      if (!keys.includes(event.key)) return;
+      event.preventDefault();
+      const roles = ['consumer', 'agent', 'admin', 'driver'];
+      const current = roles.indexOf(ui.role);
+      const indices = [current + 3, current + 1, 0, 3];
+      switchRole(roles[indices[keys.indexOf(event.key)] % roles.length], true);
+    });
+
+    document.addEventListener('change', event => {
+      const input = event.target;
+      const form = input.closest('[data-booking-form]');
+      if (form) {
+        if (input.name === 'route') form.elements.terminal.innerHTML = showTerminalOptions(input.value);
+        if (['route', 'vehicle', 'terminal'].includes(input.name)) updateFare(form);
+        if (input.name === 'ticket') setTicket(input, input.files[0]);
+        return;
+      }
+
+      const assignmentForm = input.closest('[data-assignment]');
+      if (assignmentForm) assignmentForm.querySelector('button').disabled = !input.value;
+
+      if (input.id === 'track-booking') {
+        ui.consumerBooking = input.value;
+        refreshTracker();
+        document.getElementById(input.id).focus();
+      }
+      if (input.id === 'driver-profile') {
+        ui.driver = input.value;
+        render();
+        document.getElementById(input.id).focus();
+      }
+      if (input.id === 'driver-online') {
+        state.online[ui.driver] = input.checked;
+        saveState();
+        render();
+        document.getElementById(input.id).focus();
+        notify(input.checked ? 'You are online for dispatch.' : 'You are offline for new assignments.');
+      }
+    });
+
+    document.addEventListener('submit', event => {
+      if (event.target.matches('[data-booking-form]')) {
+        event.preventDefault();
+        saveBooking(event.target);
+      }
+      if (event.target.matches('[data-assignment]')) {
+        event.preventDefault();
+        assignDriver(event.target);
+      }
+    });
+
+    document.addEventListener('dragover', event => {
+      const drop = event.target.closest('[data-drop]');
+      if (!drop) return;
+      event.preventDefault();
+      drop.classList.add('drag');
+    });
+
+    document.addEventListener('dragleave', event => {
+      event.target.closest('[data-drop]')?.classList.remove('drag');
+    });
+
+    document.addEventListener('drop', event => {
+      const drop = event.target.closest('[data-drop]');
+      if (!drop) return;
+      event.preventDefault();
+      drop.classList.remove('drag');
+      const file = event.dataTransfer.files[0];
+      if (!file) return;
+      const input = drop.querySelector('input');
+      const transfer = new DataTransfer();
+      transfer.items.add(file);
+      input.files = transfer.files;
+      setTicket(input, file);
+    });
+
+    permitInput.addEventListener('change', () => {
+      const booking = getBooking(ui.permitBooking);
+      const file = permitInput.files[0];
+      if (!booking?.driver || booking.permit || !file) return;
+      if (!allowedFile(file)) {
+        notify('Choose a PDF or an image such as PNG or JPG.');
+        return;
+      }
+      booking.permit = { name: file.name, date: today() };
+      uploadUrls.set(booking.id, URL.createObjectURL(file));
+      saveState();
+      refreshTracker();
+      notify(booking.id + ' · Nusuk cleared and ready for pickup.');
+    });
+
+    document.getElementById('year').textContent = today().slice(0, 4);
+    document.addEventListener('DOMContentLoaded', refreshIcons);
+    render();
+  </script>
+</body>
+</html>
